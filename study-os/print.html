@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StudyOS — Cheat Sheet</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111; margin: 24px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111; padding-bottom: 8px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 19px; letter-spacing: -0.2px; }
+    .columns { column-count: 2; column-gap: 20px; }
+    .item {
+      break-inside: avoid; border: 1px solid #d1d5db; border-radius: 5px;
+      padding: 10px; margin-bottom: 12px; font-size: 11.5px; line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .item pre {
+      background: #f3f4f6; padding: 8px; border-radius: 4px; font-size: 10.5px;
+      font-family: ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; margin: 4px 0;
+    }
+    .item img { max-width: 100%; height: auto; display: block; margin: 4px 0; }
+    .src { font-size: 9px; color: #6b7280; margin-top: 6px; font-family: ui-monospace, Menlo, monospace; }
+    @media print {
+      body { margin: 10mm; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">Exam Cheat Sheet</h1>
+    <button class="no-print" id="print-btn" style="padding:6px 12px; cursor:pointer;">Print / Save PDF</button>
+  </header>
+  <div id="content" class="columns"></div>
+  <script src="print.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "StudyOS — Tactical Student Workspace",
+  "version": "4.2.1",
+  "description": "Exam Cheat-Sheet Compiler, Auto-Bibliography, Hardcore Focus Bosses, Time-Gated Quests, Live Leaderboard, and Doubt Collector.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "unlimitedStorage",
+    "contextMenus",
+    "tabs",
+    "alarms",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://*.supabase.co/*",
+    "wss://*.supabase.co/*"
+  ],
+  "commands": {
+    "capture-doubt": {
+      "suggested_key": {
+        "default": "Alt+D",
+        "mac": "Alt+D"
+      },
+      "description": "Capture current video timestamp and captions as a Lecture Doubt"
+    }
+  },
+  "action": {
+    "default_title": "Open StudyOS",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

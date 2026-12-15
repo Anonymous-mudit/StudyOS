@@ -1,0 +1,8 @@
+# StudyOS secrets & generated local files
+.env
+study-os/realtime_config.js
+study-os.zip
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

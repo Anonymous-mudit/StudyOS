@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "StudyOS — Gamified Student Workspace",
+  "version": "3.0.0",
+  "description": "Exam Cheat-Sheet Compiler, Auto-Bibliography, Boss-Fight HUD, Achievements, and Lecture Doubt Collector.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "unlimitedStorage",
+    "contextMenus",
+    "tabs",
+    "alarms",
+    "offscreen"
+  ],
+  "commands": {
+    "capture-doubt": {
+      "suggested_key": {
+        "default": "Alt+D",
+        "mac": "Alt+D"
+      },
+      "description": "Capture current video timestamp and captions as a Lecture Doubt"
+    }
+  },
+  "action": {
+    "default_title": "Open StudyOS Side Panel"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

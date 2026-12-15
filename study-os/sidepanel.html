@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StudyOS</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- BRAND STRIP WITH OFFICIAL LOGO -->
+  <div class="brand-strip">
+    <div class="brand-left">
+      <img src="icons/icon32.png" alt="StudyOS" class="brand-logo" />
+      <span class="brand-name">STUDYOS</span>
+      <span class="version-tag">v4.2.1</span>
+    </div>
+    <button id="open-profile-btn" class="edit-pill" title="Edit Student Profile">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>Profile</span>
+    </button>
+  </div>
+
+  <!-- PERSISTENT STUDENT PROFILE HEADER -->
+  <header class="profile-bar">
+    <div class="profile-top">
+      <button id="avatar-trigger" class="identity-btn" title="Edit name, student info & avatar">
+        <div id="hdr-avatar" class="avatar-slot"></div>
+        <div class="id-text">
+          <div class="handle-row">
+            <span id="hdr-handle" class="handle">Scholar</span>
+            <span id="hdr-tier" class="tier-pill">INITIATE</span>
+          </div>
+          <div id="hdr-academic" class="academic-line">Tap Profile to add course &amp; college</div>
+          <div id="hdr-meta" class="mono-sub">0m focused · 0 bosses</div>
+        </div>
+      </button>
+      <div class="xp-readout">
+        <div id="hdr-xp" class="xp-val">0 XP</div>
+        <div id="hdr-next" class="mono-sub">Next: 300</div>
+      </div>
+    </div>
+    <div id="hdr-goal" class="goal-banner" style="display:none;"></div>
+    <div class="xp-track"><div id="hdr-xp-fill" class="xp-fill"></div></div>
+  </header>
+
+  <!-- 5-TAB NAVIGATION -->
+  <nav class="nav-rail">
+    <button class="nav-btn active" data-tab="notes">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <span>Notes</span>
+    </button>
+    <button class="nav-btn" data-tab="doubts">
+      <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      <span>Doubts</span>
+    </button>
+    <button class="nav-btn" data-tab="boss">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="12" x2="15" y2="14"/></svg>
+      <span>Boss</span>
+    </button>
+    <button class="nav-btn" data-tab="quests">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
+      <span>Quests</span>
+      <span id="quest-dot" class="dot-badge" style="display:none;"></span>
+    </button>
+    <button class="nav-btn" data-tab="ranks">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Ranks</span>
+    </button>
+  </nav>
+
+  <main class="workspace">
+    <!-- TAB 1: NOTES (CHEAT SHEET + BIBLIOGRAPHY) -->
+    <section id="tab-notes" class="panel active">
+      <div class="segmented">
+        <button class="seg-btn active" data-sub="sheet">Cheat Sheet</button>
+        <button class="seg-btn" data-sub="bib">Bibliography</button>
+      </div>
+
+      <div id="sub-sheet" class="subpanel active">
+        <div class="stack">
+          <input id="sheet-title" type="text" placeholder="Sheet title (e.g., OS Unit 4 Revision)" />
+          <div class="row">
+            <button id="export-pdf-btn" class="btn primary">Export 2-Col PDF</button>
+            <button id="clear-sheet-btn" class="btn ghost-danger">Clear</button>
+          </div>
+          <div class="composer">
+            <textarea id="manual-note" rows="2" placeholder="Add formula, definition, or syntax..."></textarea>
+            <button id="add-note-btn" class="btn subtle">Add Note</button>
+          </div>
+        </div>
+        <p class="caption">Right-click text, code, or diagrams on any tab → <b>StudyOS</b>.</p>
+        <div id="sheet-list" class="list"></div>
+      </div>
+
+      <div id="sub-bib" class="subpanel">
+        <div class="card row-between" style="margin-bottom:10px;">
+          <div>
+            <div class="card-title">Assignment Mode</div>
+            <div class="muted">Auto-capture metadata on Ctrl+C</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="assignment-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <select id="citation-style">
+            <option value="APA">APA 7th</option>
+            <option value="IEEE">IEEE</option>
+            <option value="MLA">MLA 9th</option>
+          </select>
+          <button id="copy-bib-btn" class="btn primary">Copy All</button>
+          <button id="clear-bib-btn" class="btn ghost-danger">Clear</button>
+        </div>
+        <div id="bib-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LECTURE DOUBTS -->
+    <section id="tab-doubts" class="panel">
+      <div class="row" style="margin-bottom:8px;">
+        <button id="capture-now-btn" class="btn primary">Capture Current Video</button>
+        <button id="clear-doubts-btn" class="btn ghost-danger">Clear</button>
+      </div>
+      <p class="caption">Press <b>Alt+D</b> (or <b>Alt+Shift+D</b>) during lectures to grab timestamp + 30s captions.</p>
+      <div id="doubts-list" class="list"></div>
+    </section>
+
+    <!-- TAB 3: HARDCORE BOSS FIGHT -->
+    <section id="tab-boss" class="panel">
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">CURRENT STREAK</div>
+          <div id="boss-streak" class="stat-num">0m</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">BEST STREAK</div>
+          <div id="boss-best" class="stat-num">0m</div>
+        </div>
+      </div>
+
+      <div id="boss-spawn-box" class="card stack">
+        <div class="card-title">Initiate Focus Encounter</div>
+        <div class="muted">XP scales with session length. Retreating grants 0 XP; >3 distractions cuts XP in half.</div>
+        <input id="boss-name" type="text" placeholder="Target chapter or task..." />
+        <select id="boss-mins">
+          <option value="25" selected>25 min · 250 HP · +63 XP (Counts for Quests)</option>
+          <option value="45">45 min · 450 HP · +113 XP (Counts for Quests)</option>
+          <option value="60">60 min · 600 HP · +150 XP (Counts for Quests)</option>
+          <option value="15">15 min · 150 HP · +38 XP (Warmup only)</option>
+        </select>
+        <button id="spawn-boss-btn" class="btn primary">Engage Boss</button>
+      </div>
+
+      <div id="boss-active-box" class="card boss-card" style="display:none;">
+        <div class="row-between" style="margin-bottom:8px;">
+          <div class="card-title" id="active-boss-name">Boss</div>
+          <span class="mono-accent" id="active-boss-hp">250 / 250 HP</span>
+        </div>
+        <div class="hp-track"><div id="active-boss-bar" class="hp-fill"></div></div>
+        <div class="row-between" style="margin:8px 0 10px;">
+          <span id="boss-hits" class="mono-sub">Distractions: 0</span>
+          <span id="boss-quality" class="tag-emerald">FLAWLESS</span>
+        </div>
+        <div id="boss-log" class="log-box"></div>
+        <button id="stop-boss-btn" class="btn ghost-danger" style="width:100%; margin-top:10px;">Abandon Encounter (0 XP)</button>
+      </div>
+
+      <div class="card stack" style="margin-top:10px;">
+        <div class="card-title">Distraction Domains</div>
+        <div class="muted">Visiting these heals the Boss and resets your streak.</div>
+        <div class="row">
+          <input id="distract-input" type="text" placeholder="e.g., youtube.com" />
+          <button id="add-distract-btn" class="btn subtle">Add</button>
+        </div>
+        <div id="distract-tags" class="tag-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HARD TIME-GATED QUESTS -->
+    <section id="tab-quests" class="panel">
+      <div class="section-head">
+        <div>
+          <div class="card-title">Active Contracts</div>
+          <div class="muted">Sustained work only. Complete objectives to claim XP.</div>
+        </div>
+        <span id="quests-done-count" class="mono-accent">0/8</span>
+      </div>
+      <div id="quests-list" class="list"></div>
+    </section>
+
+    <!-- TAB 5: LIVE LEADERBOARD (REAL USERS ONLY) -->
+    <section id="tab-ranks" class="panel">
+      <div class="card row-between" style="margin-bottom:10px;">
+        <div class="row" style="gap:8px;">
+          <span id="rt-dot" style="width:8px; height:8px; border-radius:50%; background:#F5A623; display:inline-block; flex-shrink:0;"></span>
+          <div>
+            <div class="card-title" id="rt-status-text">Live Leaderboard</div>
+            <div class="mono-sub" id="rt-user-count">Auto-refreshes every 35s</div>
+          </div>
+        </div>
+      </div>
+      <div id="leaderboard-list" class="lb-table"></div>
+    </section>
+  </main>
+
+  <!-- STUDENT PROFILE & AVATAR MODAL -->
+  <div id="profile-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <div class="row-between" style="margin-bottom:12px;">
+        <div class="card-title" style="font-size:14px;">Student Profile</div>
+        <button id="close-profile-btn" class="del-x" style="position:static; font-size:16px;">×</button>
+      </div>
+
+      <div class="avatar-editor">
+        <div id="modal-avatar-preview" class="avatar-preview"></div>
+        <div class="stack" style="flex:1;">
+          <div class="row">
+            <label for="avatar-file-input" class="btn subtle" style="cursor:pointer; text-align:center; flex:1;">Upload Photo</label>
+            <button id="clear-avatar-btn" class="btn ghost-danger" type="button">Reset</button>
+          </div>
+          <input id="avatar-file-input" type="file" accept="image/*" style="display:none;" />
+          <div class="preset-row" id="avatar-presets">
+            <button type="button" class="preset-swatch" data-preset="amber" style="--sw:#F5A623;" title="Amber"></button>
+            <button type="button" class="preset-swatch" data-preset="emerald" style="--sw:#34D399;" title="Emerald"></button>
+            <button type="button" class="preset-swatch" data-preset="cobalt" style="--sw:#60A5FA;" title="Cobalt"></button>
+            <button type="button" class="preset-swatch" data-preset="crimson" style="--sw:#F43F5E;" title="Crimson"></button>
+            <button type="button" class="preset-swatch" data-preset="violet" style="--sw:#A78BFA;" title="Violet"></button>
+            <button type="button" class="preset-swatch" data-preset="slate" style="--sw:#E2E8F0;" title="Monochrome"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack" style="margin-top:12px;">
+        <label class="field">
+          <span>Full Name / Callsign</span>
+          <input id="prof-name" type="text" maxlength="24" placeholder="e.g., Alex Verma" />
+        </label>
+        <div class="field-grid">
+          <label class="field">
+            <span>Course / Major</span>
+            <input id="prof-course" type="text" maxlength="20" placeholder="e.g., BCA, CS" />
+          </label>
+          <label class="field">
+            <span>Semester / Year</span>
+            <input id="prof-semester" type="text" maxlength="16" placeholder="e.g., Sem 5" />
+          </label>
+        </div>
+        <label class="field">
+          <span>College / School</span>
+          <input id="prof-college" type="text" maxlength="40" placeholder="e.g., State University" />
+        </label>
+        <label class="field">
+          <span>Current Goal / Bio</span>
+          <input id="prof-goal" type="text" maxlength="64" placeholder="e.g., Acing OS & AI Finals" />
+        </label>
+      </div>
+
+      <div class="row" style="margin-top:14px;">
+        <button id="cancel-profile-btn" class="btn subtle" type="button">Cancel</button>
+        <button id="save-profile-btn" class="btn primary" type="button">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="realtime_config.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StudyOS</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>StudyOS</h1>
+    <span class="badge">v3.0 Final</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="cheatsheet">Cheat Sheet</button>
+    <button class="tab" data-tab="bibliography">Bibliography</button>
+    <button class="tab" data-tab="boss">Boss HUD</button>
+    <button class="tab" data-tab="doubts">Doubts</button>
+  </nav>
+
+  <!-- TAB 1: CHEAT SHEET COMPILER -->
+  <section id="tab-cheatsheet" class="panel active">
+    <div class="controls">
+      <input id="sheet-title" type="text" placeholder="Cheat Sheet Title (e.g., OS Unit 3)" />
+      <div class="btn-row">
+        <button id="export-pdf-btn" class="primary">Export 2-Col PDF</button>
+        <button id="clear-sheet-btn" class="danger">Clear</button>
+      </div>
+    </div>
+    <div class="quick-add">
+      <textarea id="manual-note" rows="2" placeholder="Type a quick formula or note..."></textarea>
+      <button id="add-note-btn">Add Note</button>
+    </div>
+    <p class="hint">Tip: Highlight text or right-click any diagram on any webpage → <b>StudyOS</b>.</p>
+    <div id="sheet-list" class="card-list"></div>
+  </section>
+
+  <!-- TAB 2: AUTO BIBLIOGRAPHY -->
+  <section id="tab-bibliography" class="panel">
+    <div class="toggle-box">
+      <div>
+        <strong>Assignment Mode</strong>
+        <p class="sub">Auto-log sources on Ctrl+C</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="assignment-toggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="btn-row">
+      <select id="citation-style">
+        <option value="APA">APA 7th</option>
+        <option value="IEEE">IEEE</option>
+        <option value="MLA">MLA 9th</option>
+      </select>
+      <button id="copy-bib-btn" class="primary">Copy All</button>
+      <button id="clear-bib-btn" class="danger">Clear</button>
+    </div>
+    <div id="bib-list" class="card-list"></div>
+  </section>
+
+  <!-- TAB 3: BOSS-FIGHT HUD & ACHIEVEMENTS -->
+  <section id="tab-boss" class="panel">
+    <div class="card" style="margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong id="player-level">Level 1 Scholar</strong>
+        <span id="player-xp" class="badge">0 XP</span>
+      </div>
+    </div>
+    <div id="boss-spawn-box" class="controls">
+      <input id="boss-name" type="text" placeholder="Boss Name (e.g., OS Deadlocks)" />
+      <div class="btn-row">
+        <select id="boss-mins">
+          <option value="15">15 min (150 HP)</option>
+          <option value="25" selected>25 min (250 HP)</option>
+          <option value="45">45 min (450 HP)</option>
+        </select>
+        <button id="spawn-boss-btn" class="primary">Spawn Boss</button>
+      </div>
+    </div>
+    <div id="boss-active-box" class="card" style="display:none; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <strong id="active-boss-name">👾 Boss</strong>
+        <span id="active-boss-hp">100/100 HP</span>
+      </div>
+      <div style="height:10px; background:#0f172a; border-radius:99px; overflow:hidden; margin-bottom:8px;">
+        <div id="active-boss-bar" style="height:100%; width:100%; background:#ef4444; transition:width 0.3s;"></div>
+      </div>
+      <p id="boss-log" class="hint" style="margin-bottom:8px;"></p>
+      <button id="stop-boss-btn" class="danger" style="width:100%;">Retreat / End Battle</button>
+    </div>
+    <h3 style="font-size:13px; margin:12px 0 8px;">🏆 Achievements</h3>
+    <div id="ach-list" class="card-list"></div>
+  </section>
+
+  <!-- TAB 4: LECTURE DOUBT COLLECTOR -->
+  <section id="tab-doubts" class="panel">
+    <div class="btn-row">
+      <button id="capture-now-btn" class="primary">+ Capture Current Video</button>
+      <button id="clear-doubts-btn" class="danger">Clear</button>
+    </div>
+    <p class="hint">Shortcut: Press <b>Alt+D</b> (or <b>Alt+Shift+D</b>) while watching any lecture to grab the timestamp &amp; 30s of captions without pausing.</p>
+    <div id="doubts-list" class="card-list"></div>
+  </section>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
